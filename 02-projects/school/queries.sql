@@ -14,12 +14,15 @@ FROM classes;
 SELECT *
 FROM enrollments;
 
--- Show students with their enrollment dates
+-- Show students with their classes and enrollment dates
 SELECT
     students.full_name,
+    classes.class_code,
+    classes.school_term,
     enrollments.enrollment_date
-FROM students, enrollments
-WHERE students.id = enrollments.student_id;
+FROM students, classes, enrollments
+WHERE students.id = enrollments.student_id
+AND classes.id = enrollments.class_id;
 
 -- Show classes with their subjects
 SELECT
@@ -68,8 +71,10 @@ WHERE workload > 60;
 
 -- Count students by class
 SELECT
+    classes.id,
     classes.class_code,
+    classes.school_term,
     COUNT(enrollments.id) AS total_students
 FROM classes, enrollments
 WHERE classes.id = enrollments.class_id
-GROUP BY classes.class_code;
+GROUP BY classes.id, classes.class_code, classes.school_term;

@@ -52,8 +52,19 @@ WHERE original_language = 'English';
 
 -- Count editions by work
 SELECT
+    works.work_id,
     works.title,
     COUNT(editions.edition_id) AS total_editions
 FROM works, editions
 WHERE works.work_id = editions.work_id
-GROUP BY works.title;
+GROUP BY works.work_id, works.title;
+
+-- Show works with more than one edition
+SELECT
+    works.work_id,
+    works.title,
+    COUNT(editions.edition_id) AS total_editions
+FROM works, editions
+WHERE works.work_id = editions.work_id
+GROUP BY works.work_id, works.title
+HAVING COUNT(editions.edition_id) > 1;
